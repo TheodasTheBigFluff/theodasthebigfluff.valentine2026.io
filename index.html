@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Will you be my Valentine? 💘</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Will you be my Valentine? 💖</h1>
+        <p>I promise chicken nuggies, lots of cuddles and a lifetime of happiness ✨</p>
+
+        <div class="buttons">
+            <button class="yes" id="yesBtn" onclick="yes()">Yes 😍</button>
+            <button class="no" id="noBtn" onclick="shrinkNo()">No 🙈</button>
+        </div>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        let noScale = 1;
+        let yesScale = 1;
+        let noClicks = 0;
+
+        function yes() {
+            document.getElementById("result").innerText =
+                "YAY! 💕 You just made me super happy!";
+        }
+
+        function shrinkNo() {
+            const noBtn = document.getElementById("noBtn");
+            const yesBtn = document.getElementById("yesBtn");
+
+            noClicks++;
+
+            // kleiner/groter maken
+            noScale -= 0.2;
+            yesScale += 0.2;
+
+            if (noScale < 0.2) noScale = 0.2;
+            if (yesScale > 2.5) yesScale = 2.5;
+
+            noBtn.style.transform = `scale(${noScale})`;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // na 3 keer klikken: No-knop weg
+            if (noClicks >= 3) {
+                noBtn.style.display = "none";
+                document.getElementById("result").innerText =
+                    "Looks like 'No' is not an option anymore 😏💖";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
